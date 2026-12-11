@@ -1,0 +1,47 @@
+// ===================== SENTENCE COUNTER =====================
+// ============================================================
+
+ALGORITHM sentence_counter
+VAR
+    // the character just read
+    c : CHAR;
+
+    // THE 3 COUNTERS (all start at 0)
+    length : INTEGER := 0;    // every character, the point included
+    words  : INTEGER := 0;    // words are separated by ONE space
+    vowels : INTEGER := 0;    // a e i o u (small + capital)
+BEGIN
+    Write("Type your sentence, one character at a time. End it with a point (.)");
+
+    // -------- READ + COUNT, character by character --------
+    // REPEAT = runs at least once, stops right after the point is read
+    REPEAT
+        Read(c);
+
+        // 1. LENGTH: every character counts, the point too
+        length := length + 1;
+
+        // 2. WORDS: every space = the end of a word
+        IF (c = ' ') THEN
+            words := words + 1;
+        END_IF
+
+        // 3. VOWELS: small or capital a, e, i, o, u
+        IF ((c = 'a') OR (c = 'e') OR (c = 'i') OR (c = 'o') OR (c = 'u')
+            OR (c = 'A') OR (c = 'E') OR (c = 'I') OR (c = 'O') OR (c = 'U')) THEN
+            vowels := vowels + 1;
+        END_IF
+    UNTIL (c = '.')
+
+    // -------- THE LAST WORD --------
+    // the last word ends with the point, not a space, so add it here
+    // (length > 1 = there was at least 1 character before the point)
+    IF (length > 1) THEN
+        words := words + 1;
+    END_IF
+
+    // -------- RESULTS --------
+    Write("Length of the sentence: ", length, " characters");
+    Write("Number of words: ", words);
+    Write("Number of vowels: ", vowels);
+END
